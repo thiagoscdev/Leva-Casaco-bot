@@ -1,6 +1,7 @@
 from telebot import TeleBot, types
+from config import tele_key
 
-bot = TeleBot(api_key) #criação do objeto bot usado, a variavel bot representa nosso bot
+bot = TeleBot(tele_key) #criação do objeto bot usado, a variavel bot representa nosso bot
 
 #o start vai disparar o sobre e um guia de uso
 @bot.message_handler('start') #aqui é comandos, faça para iniciar, sobre, contato, etc.
