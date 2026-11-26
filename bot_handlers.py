@@ -22,6 +22,7 @@ def sobre(msg):
 def configurar(msg):
     resposta = bot.send_message(msg.chat.id, 'Vamos fazer a configuração de usuário\nInforme seu cep (apenas números)') #recebe a mensagem do usuario
     bot.register_next_step_handler(resposta, lambda mensagem: cep_services.receber_cep(mensagem, bot)) #próximo passo
+    usuario = User()
     #bot vai confirmar se o endereço é do usuario ai vai salvar na classe usser
     
 bot.infinity_polling()

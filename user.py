@@ -1,6 +1,6 @@
 class User:
-    def __init__(self, id, endereco=0):
+    def __init__(self, id, nome, endereco=[]):
         self.id = id
+        self.nome = nome
         self.endereco = endereco
 
-    #getter e setter para endereco cep, endereco vai receber o bairro informado no cep via api
