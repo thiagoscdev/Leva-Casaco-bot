@@ -26,8 +26,9 @@ def receber_cep(msg, bot, salvar_usuario):
         estado = dados['estado']
         bairro = dados['bairro']
         cidade = dados['localidade']
+        uf = dados['uf']
 
-        local = [estado, cidade, bairro, cep]
+        local = [estado, cidade, bairro, uf, cep]
 
         resposta = bot.send_message(msg.chat.id, f'CEP encontrado.\n'
                                      f'Bairro: {bairro}\n'

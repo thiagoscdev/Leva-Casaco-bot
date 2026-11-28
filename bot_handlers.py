@@ -12,6 +12,7 @@ def bem_vindo(msg):     #message  ´é a mensage do usuario
     bot.reply_to(msg, 'Bem vindo ao seu bot que diz se você leva ou não um casaco') #responda para (mensagem informada no decorador, mensagem a ser enviada)
     sobre(msg)
     configurar(msg)
+    #informar os comandos (fazer os botões de comandos)
 
 @bot.message_handler(commands=['sobre'])
 def sobre(msg):
@@ -27,14 +28,17 @@ def configurar(msg):
 @bot.message_handler(commands=['meu_endereço'])
 def meu_endereco(msg):
     usuario = usuarios.get(msg.from_user.id)
-    bot.send_message(msg.chat.id, f'Estado: {usuario.estado}\n'
-                     f'Cidade: {usuario.cidade}\n'
-                     f'Bairro: {usuario.bairro}\n'
-                     f'Cep: {usuario.cep}')
+    try:
+        bot.send_message(msg.chat.id, f'Estado: {usuario.estado}/{usuario.uf}\n'
+                        f'Cidade: {usuario.cidade}\n'
+                        f'Bairro: {usuario.bairro}\n'
+                        f'Cep: {usuario.cep}')
+    except AttributeError as erro:
+        bot.send_message(msg.chat.id, 'Nenhum endereço cadastrado, mande o comando /configurar para cadastrar um endereço')
 
 def salvar_usuario(msg, local):
-    estado, cidade, bairro, cep = local
-    usuario = Usuario(msg.chat.id, estado, cidade, bairro, cep)
+    estado, cidade, bairro, uf, cep = local
+    usuario = Usuario(msg.chat.id, estado, cidade, bairro, uf,cep)
     usuarios[msg.from_user.id] = usuario #a chave vai ser o id, os dados vão ser os valores {id}: {cep, bairro, etc}
 
 bot.infinity_polling()
