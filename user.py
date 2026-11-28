@@ -1,6 +1,9 @@
-class User:
-    def __init__(self, id, nome, endereco=[]):
+class Usuario:
+    def __init__(self, id, estado, cidade, bairro, cep):
         self.id = id
-        self.nome = nome
-        self.endereco = endereco
+        self.estado = estado
+        self.cidade = cidade
+        self.bairro = bairro
+        self.cep = cep
+        
 

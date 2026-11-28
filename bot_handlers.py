@@ -1,10 +1,10 @@
 from telebot import TeleBot, types
 from services import cep_services
 from config import tele_key
-from user import User
+from user import Usuario
 
 bot = TeleBot(tele_key) #criação do objeto bot usado, a variavel bot representa nosso bot
-cep = 0
+usuarios = {}
 
 #o start vai disparar o sobre e um guia de uso
 @bot.message_handler(commands=['start']) #aqui é comandos, faça para iniciar, sobre, contato, etc.
@@ -21,8 +21,20 @@ def sobre(msg):
 @bot.message_handler(commands=['configurar'])
 def configurar(msg):
     resposta = bot.send_message(msg.chat.id, 'Vamos fazer a configuração de usuário\nInforme seu cep (apenas números)') #recebe a mensagem do usuario
-    bot.register_next_step_handler(resposta, lambda mensagem: cep_services.receber_cep(mensagem, bot)) #próximo passo
-    usuario = User()
+    bot.register_next_step_handler(resposta, lambda mensagem: cep_services.receber_cep(mensagem, bot, salvar_usuario)) #próximo passo
     #bot vai confirmar se o endereço é do usuario ai vai salvar na classe usser
-    
+
+@bot.message_handler(commands=['meu_endereço'])
+def meu_endereco(msg):
+    usuario = usuarios.get(msg.from_user.id)
+    bot.send_message(msg.chat.id, f'Estado: {usuario.estado}\n'
+                     f'Cidade: {usuario.cidade}\n'
+                     f'Bairro: {usuario.bairro}\n'
+                     f'Cep: {usuario.cep}')
+
+def salvar_usuario(msg, local):
+    estado, cidade, bairro, cep = local
+    usuario = Usuario(msg.chat.id, estado, cidade, bairro, cep)
+    usuarios[msg.from_user.id] = usuario #a chave vai ser o id, os dados vão ser os valores {id}: {cep, bairro, etc}
+
 bot.infinity_polling()
