@@ -1,5 +1,7 @@
 from requests import get
 from requests.exceptions import RequestException
+from . import geocoding
+
 
 def receber_cep(msg, bot, salvar_usuario):
     #checar se é válido, se sim, faz a requisição na api e retorna o bairro, perguntando ao usuário se está correto
@@ -23,13 +25,13 @@ def receber_cep(msg, bot, salvar_usuario):
             bot.register_next_step_handler(resposta, lambda mensagem: receber_cep(mensagem, bot, salvar_usuario))
             return
 
-        estado = dados['estado']
-        bairro = dados['bairro']
-        cidade = dados['localidade']
-        uf = dados['uf']
+        estado = dados['estado'] #passar
+        logradouro = dados['logradouro'] #passar
+        bairro = dados['bairro'] #passar
+        municipio = dados['localidade'] #passar
+        uf = dados['uf'] #passar 
 
-        local = [estado, cidade, bairro, uf, cep]
-
+        local = {'estado': estado, 'uf': uf, 'municipio': municipio, 'bairro': bairro, 'logradouro': logradouro, 'cep': cep}
         resposta = bot.send_message(msg.chat.id, f'CEP encontrado.\n'
                                      f'Bairro: {bairro}\n'
                                      f'Estado: {estado}\n' 
@@ -43,6 +45,10 @@ def receber_cep(msg, bot, salvar_usuario):
 def confirmar_cep(msg, bot, local, salvar_usuario):
     if msg.text.strip().lower()[:1] == 's':
         bot.send_message(msg.chat.id, 'CEP confirmado')
+        latitude, longitude = geocoding.codificacao(local)
+        
+        local['latitude'], local['longitude'] = latitude, longitude
+
         salvar_usuario(msg, local)
         return 
     
@@ -54,4 +60,6 @@ def confirmar_cep(msg, bot, local, salvar_usuario):
         resposta = bot.send_message(msg.chat.id, 'Digite apenas sim ou não')
         bot.register_next_step_handler(resposta, lambda mensagem: confirmar_cep(mensagem, bot, local, salvar_usuario))
 
+
+#chamar comando do geocoding passando a lista como parametro
 #testar validação de cep, digitar cep valido e invalido de inicio, confirmar, n confirmar, confirmar errado e refazer 
