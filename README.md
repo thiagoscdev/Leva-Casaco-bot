@@ -62,7 +62,9 @@ Na primeira versão, o chatbot apresentará uma previsão meteorológica geral p
 | Pydantic | Validar e estruturar os dados meteorológicos. |
 | python-dotenv | Carregar configurações e chaves do arquivo `.env`. |
 | google-genai | Integrar o sistema ao modelo Gemini. |
-| Open-Meteo | Fonte de dados meteorológicos e serviço de geocodificação. |
+| polars | Transformação de dados dict() para CSV usado no geocodebr
+| geocodebr | serviço de geocodificação brasileiro |
+| Open-Meteo | Fonte de dados meteorológicos. |
 | OpenWeather | Fonte de dados meteorológicos. |
 | WeatherAPI | Fonte de dados meteorológicos. |
 | ViaCEP | Serviço consultado via `requests` para obter dados do CEP. |
@@ -310,10 +312,10 @@ git push origin main
 
 ## 12. Etapas
 
-1. Organizar a estrutura de diretórios e mover a consulta de CEP para `services/cep_service.py`.
-2. Configurar e validar o carregamento das variáveis de ambiente.
-3. Implementar a identificação da localidade e a obtenção das coordenadas.
-4. Implementar e testar individualmente cada provedor meteorológico.
+1. Organizar a estrutura de diretórios e mover a consulta de CEP para `services/cep_service.py`. //
+2. Configurar e validar o carregamento das variáveis de ambiente. //
+3. Implementar a identificação da localidade e a obtenção das coordenadas.  /
+4. Implementar e testar individualmente cada provedor meteorológico.  /
 5. Criar os modelos Pydantic e a consolidação das previsões.
 6. Integrar o Gemini para interpretar a previsão consolidada.
 7. Integrar o fluxo completo ao Telegram.
